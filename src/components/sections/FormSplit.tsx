@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { Zap, Gift, ShieldCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -22,6 +25,11 @@ const reasons = [
 // beneficios + un primer paso de calificación (el formulario completo
 // vive en /conversacion).
 export function FormSplit() {
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const toggle = (r: string) =>
+    setSelected((s) => (s.includes(r) ? s.filter((x) => x !== r) : [...s, r]));
+
   return (
     <section className="py-16 md:py-24">
       <div className="container">
@@ -62,16 +70,30 @@ export function FormSplit() {
               <h3 className="mt-6 text-xl font-bold text-ink">¿Qué necesitas resolver?</h3>
               <p className="mt-1 text-sm text-muted">Selecciona una o más áreas</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
-                {reasons.map((r) => (
-                  <span
-                    key={r}
-                    className="rounded-full border border-navy-border px-4 py-2 text-sm font-medium text-ink"
-                  >
-                    {r}
-                  </span>
-                ))}
+                {reasons.map((r) => {
+                  const active = selected.includes(r);
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => toggle(r)}
+                      aria-pressed={active}
+                      className={
+                        "rounded-full border px-4 py-2 text-sm font-medium transition-colors " +
+                        (active
+                          ? "border-teal bg-teal text-white"
+                          : "border-navy-border text-ink hover:border-teal")
+                      }
+                    >
+                      {r}
+                    </button>
+                  );
+                })}
               </div>
-              <Link href="/conversacion" className={buttonVariants({ size: "lg" }) + " mt-9"}>
+              <Link
+                href={{ pathname: "/conversacion", query: selected.length ? { intereses: selected.join(",") } : undefined }}
+                className={buttonVariants({ size: "lg" }) + " mt-9"}
+              >
                 Continuar →
               </Link>
             </div>

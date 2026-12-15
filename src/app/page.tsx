@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
+import { OrgArchitecture } from "@/components/sections/OrgArchitecture";
+import { DemoSection } from "@/components/sections/DemoSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
 import { SystemTimeline } from "@/components/sections/SystemTimeline";
 import { ComparisonTable } from "@/components/sections/ComparisonTable";
@@ -25,7 +27,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema()) }}
       />
       <Hero />
+      <OrgArchitecture />
       <ProblemSection />
+      <DemoSection />
       <SystemTimeline />
       <ComparisonTable />
       <CapabilitiesGrid />

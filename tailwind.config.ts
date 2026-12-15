@@ -1,9 +1,12 @@
 import type { Config } from "tailwindcss";
 
 // Paleta de marca Propósito 180 — Digital Growth AI
-// Base clara y luminosa (fondo off-white + cards blancas), acento teal.
-// "navy" y "night" se mantienen como alias para no reescribir cada componente;
-// solo Footer y FinalCTA usan "night" (el único bloque oscuro del sitio).
+// Los tokens de abajo leen variables CSS (ver globals.css), que cambian de
+// valor según data-theme="light|dark" en <html>. Así el toggle de tema no
+// requiere tocar ningún componente: solo cambian los valores detrás de
+// bg-navy, text-ink, bg-teal, etc.
+const withOpacity = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: ["class"],
   content: ["./src/**/*.{ts,tsx}"],
@@ -16,22 +19,24 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#F8FAFC",
-          card: "#FFFFFF",
-          border: "#E2E8F0",
+          DEFAULT: withOpacity("--c-bg"),
+          card: withOpacity("--c-card"),
+          border: withOpacity("--c-border"),
         },
         night: {
           DEFAULT: "#0D1D2A",
           deep: "#0A1621",
         },
         teal: {
-          DEFAULT: "#0D9488",
-          light: "#0F766E",
-          dark: "#115E59",
-          bright: "#14B8A6",
+          DEFAULT: withOpacity("--c-teal"),
+          light: withOpacity("--c-teal-light"),
+          dark: withOpacity("--c-teal-dark"),
+          bright: withOpacity("--c-teal-bright"),
         },
-        ink: "#0F172A",
-        muted: "#475569",
+        ink: withOpacity("--c-ink"),
+        muted: withOpacity("--c-muted"),
+        unit1: withOpacity("--c-unit1"),
+        unit2: withOpacity("--c-unit2"),
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

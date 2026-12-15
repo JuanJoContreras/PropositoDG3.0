@@ -6,6 +6,37 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Paleta "Claro" (default) — fondos claros, teal oscuro legible sobre blanco */
+:root,
+html[data-theme="light"] {
+  --c-bg: 248 250 252;
+  --c-card: 255 255 255;
+  --c-border: 226 232 240;
+  --c-ink: 15 23 42;
+  --c-muted: 71 85 105;
+  --c-teal: 13 148 136;
+  --c-teal-light: 15 118 110;
+  --c-teal-dark: 17 94 89;
+  --c-teal-bright: 20 184 166;
+  --c-unit1: 15 118 110;
+  --c-unit2: 51 65 85;
+}
+
+/* Paleta "Oscuro" — igual a la del canvas de diseño (navy + teal brillante) */
+html[data-theme="dark"] {
+  --c-bg: 13 29 42;
+  --c-card: 20 44 58;
+  --c-border: 31 59 77;
+  --c-ink: 243 248 248;
+  --c-muted: 147 170 180;
+  --c-teal: 81 220 200;
+  --c-teal-light: 81 220 200;
+  --c-teal-dark: 14 158 133;
+  --c-teal-bright: 81 220 200;
+  --c-unit1: 20 44 58;
+  --c-unit2: 34 53 72;
+}
+
 body {
-  @apply bg-navy text-ink antialiased;
+  @apply bg-navy text-ink antialiased transition-colors duration-200;
 }
