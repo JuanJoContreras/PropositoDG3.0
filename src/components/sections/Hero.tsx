@@ -45,7 +45,7 @@ export function Hero() {
               <div className="text-3xl font-bold text-ink">21</div>
               <div className="pb-1 text-sm text-muted">/ 100 madurez digital</div>
             </div>
-            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-white/5">
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-navy">
               <div className="h-full w-1/5 rounded-full bg-teal" />
             </div>
             <p className="mt-4 text-sm text-muted">

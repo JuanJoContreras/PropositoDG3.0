@@ -9,6 +9,7 @@ import { CaseStudies } from "@/components/sections/CaseStudies";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { ResponsibilityMatrix } from "@/components/sections/ResponsibilityMatrix";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import { FormSplit } from "@/components/sections/FormSplit";
 import { serviceSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function HomePage() {
       <WhyUs />
       <ResponsibilityMatrix />
       <FinalCTA />
+      <FormSplit />
     </>
   );
 }

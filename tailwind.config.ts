@@ -1,7 +1,9 @@
 import type { Config } from "tailwindcss";
 
 // Paleta de marca Propósito 180 — Digital Growth AI
-// Navy (fondo principal) + Teal/Cyan (acento y CTA)
+// Base clara y luminosa (fondo off-white + cards blancas), acento teal.
+// "navy" y "night" se mantienen como alias para no reescribir cada componente;
+// solo Footer y FinalCTA usan "night" (el único bloque oscuro del sitio).
 const config: Config = {
   darkMode: ["class"],
   content: ["./src/**/*.{ts,tsx}"],
@@ -14,18 +16,22 @@ const config: Config = {
     extend: {
       colors: {
         navy: {
-          DEFAULT: "#0D1B2A",
-          deep: "#0A1420",
-          card: "#142C3A",
-          border: "#1F3B4D",
+          DEFAULT: "#F8FAFC",
+          card: "#FFFFFF",
+          border: "#E2E8F0",
+        },
+        night: {
+          DEFAULT: "#0D1D2A",
+          deep: "#0A1621",
         },
         teal: {
-          DEFAULT: "#00C9A7",
-          light: "#51DCC8",
-          dark: "#0E9E85",
+          DEFAULT: "#0D9488",
+          light: "#0F766E",
+          dark: "#115E59",
+          bright: "#14B8A6",
         },
-        ink: "#F3F8F8",
-        muted: "#93AAB4",
+        ink: "#0F172A",
+        muted: "#475569",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

@@ -4,7 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 // Header sticky. Server Component: no necesita interactividad de cliente.
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-navy-deep/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-navy-border bg-navy/90 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="text-sm font-extrabold tracking-wide text-ink">
           PROPÓSITO&nbsp;180
