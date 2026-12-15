@@ -9,7 +9,6 @@ import { CapabilitiesGrid } from "@/components/sections/CapabilitiesGrid";
 import { Roadmap90Days } from "@/components/sections/Roadmap90Days";
 import { CaseStudies } from "@/components/sections/CaseStudies";
 import { WhyUs } from "@/components/sections/WhyUs";
-import { ResponsibilityMatrix } from "@/components/sections/ResponsibilityMatrix";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { FormSplit } from "@/components/sections/FormSplit";
 import { serviceSchema } from "@/lib/seo";
@@ -36,7 +35,6 @@ export default function HomePage() {
       <Roadmap90Days />
       <CaseStudies />
       <WhyUs />
-      <ResponsibilityMatrix />
       <FinalCTA />
       <FormSplit />
     </>

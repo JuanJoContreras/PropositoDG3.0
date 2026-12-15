@@ -1,8 +1,10 @@
+import { ThumbsDown, CheckCircle2, X, Check } from "lucide-react";
 import { getComparisonRows } from "@/lib/content";
 import { FadeIn } from "@/components/motion/FadeIn";
 
-// Sección 4 — Comparativa. Tabla <table> semántica con scope en los <th>
-// para accesibilidad (ARIA implícito). En mobile colapsa a cards apiladas.
+// Sección 4 — Comparativa, en formato de tarjetas enfrentadas (no tabla):
+// columna "Estar en internet" (enfoque tradicional, X rojas) vs. columna
+// "Sistema Digital Growth AI" (enfoque estratégico, checks verdes).
 export function ComparisonTable() {
   const rows = getComparisonRows();
 
@@ -15,49 +17,42 @@ export function ComparisonTable() {
           </h2>
         </FadeIn>
 
-        {/* Versión desktop: tabla semántica */}
-        <div className="mt-10 hidden overflow-hidden rounded-2xl border border-navy-border md:block">
-          <table className="w-full border-collapse text-left">
-            <caption className="sr-only">
-              Comparación entre presencia digital básica y el sistema Digital Growth AI
-            </caption>
-            <thead>
-              <tr className="bg-navy-card">
-                <th scope="col" className="p-4 text-sm font-semibold text-muted">
-                  Dimensión
-                </th>
-                <th scope="col" className="p-4 text-sm font-semibold text-muted">
-                  Estar en internet
-                </th>
-                <th scope="col" className="p-4 text-sm font-semibold text-teal-light">
-                  Sistema Digital Growth AI
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.dimension} className="border-t border-navy-border">
-                  <th scope="row" className="p-4 text-sm font-semibold text-ink">
-                    {row.dimension}
-                  </th>
-                  <td className="p-4 text-sm text-muted">{row.before}</td>
-                  <td className="p-4 text-sm text-ink">{row.after}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-navy-border">
+          <div className="grid grid-cols-2">
+            <div className="flex items-center gap-3 border-r border-navy-border bg-navy-card p-5">
+              <ThumbsDown className="h-5 w-5 shrink-0 text-muted" />
+              <div>
+                <p className="text-sm font-bold text-ink md:text-base">Estar en Internet</p>
+                <span className="mt-1 inline-block rounded-full bg-navy px-2.5 py-0.5 text-[11px] font-semibold text-muted">
+                  Enfoque tradicional y pasivo
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 bg-night p-5">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-bright" />
+              <div>
+                <p className="text-sm font-bold text-white md:text-base">Sistema Digital Growth AI</p>
+                <span className="mt-1 inline-block rounded-full bg-teal-bright/15 px-2.5 py-0.5 text-[11px] font-semibold text-teal-bright">
+                  Enfoque estratégico e integrado
+                </span>
+              </div>
+            </div>
+          </div>
 
-        {/* Versión mobile: cards apiladas con la misma información */}
-        <div className="mt-10 grid gap-4 md:hidden">
           {rows.map((row, i) => (
-            <FadeIn key={row.dimension} delay={i * 0.06}>
-              <div className="rounded-2xl border border-navy-border bg-navy-card p-5">
-                <p className="text-sm font-semibold text-ink">{row.dimension}</p>
-                <p className="mt-3 text-xs uppercase tracking-wide text-muted">Estar en internet</p>
-                <p className="text-sm text-muted">{row.before}</p>
-                <p className="mt-3 text-xs uppercase tracking-wide text-teal-light">Digital Growth AI</p>
-                <p className="text-sm text-ink">{row.after}</p>
+            <FadeIn key={row.dimension} delay={i * 0.05}>
+              <div className="relative grid grid-cols-2 border-t border-navy-border">
+                <span className="absolute left-3 top-3 z-10 rounded-full bg-navy px-2.5 py-0.5 text-[10px] font-bold text-muted md:left-4">
+                  {String(i + 1).padStart(2, "0")} · {row.dimension}
+                </span>
+                <div className="flex items-start gap-2.5 border-r border-navy-border bg-navy-card p-5 pt-9">
+                  <X className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                  <p className="text-sm text-muted">{row.before}</p>
+                </div>
+                <div className="flex items-start gap-2.5 bg-navy-card p-5 pt-9">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+                  <p className="text-sm text-ink">{row.after}</p>
+                </div>
               </div>
             </FadeIn>
           ))}
