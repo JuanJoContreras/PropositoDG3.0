@@ -26,14 +26,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema()) }}
       />
       <Hero />
-      <OrgArchitecture />
       <ProblemSection />
+      <OrgArchitecture />
+      <CapabilitiesGrid />
       <DemoSection />
+      <CaseStudies />
       <SystemTimeline />
       <ComparisonTable />
-      <CapabilitiesGrid />
       <Roadmap90Days />
-      <CaseStudies />
       <WhyUs />
       <FinalCTA />
       <FormSplit />
